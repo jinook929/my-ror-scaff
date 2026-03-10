@@ -1,0 +1,12 @@
+<%= turbo_stream.append "posts" do %>
+  <%= render @post %>
+  <p>
+    <%= link_to "Show this post", @post, class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+  </p>
+<% end %>
+
+<%= turbo_stream.replace "new_post" do %>
+  <%= turbo_frame_tag "new_post" do %>
+    <%= link_to "New post", new_post_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
+  <% end %>
+<% end %>
